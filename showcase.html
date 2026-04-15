@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KERN-LIEBERS (INDIA) — CC Tumkur Excellence Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:ital,wght@0,100;0,300;0,400;0,600;0,800;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --gold:#FFD700;--gold2:#FFA500;--blue:#040D1A;--blue2:#0A1628;
+    --cyan:#00C8FF;--cyan2:#00FFEA;--white:#F0F6FF;--red:#FF4560;
+    --green:#00E396;--purple:#A855F7;--silver:#9AAAC0;
+    --glow-gold:0 0 20px rgba(255,215,0,0.7),0 0 40px rgba(255,215,0,0.35);
+    --glow-cyan:0 0 20px rgba(0,200,255,0.8),0 0 40px rgba(0,200,255,0.4);
+    --glow-green:0 0 15px rgba(0,227,150,0.7);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html,body{width:100%;height:100%;background:var(--blue);font-family:'Exo 2',sans-serif;color:var(--white);overflow:hidden;}
+  #particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+  #slides-wrapper{position:fixed;inset:0;z-index:1;}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;transform:scale(1.03);transition:opacity 0.85s cubic-bezier(.4,0,.2,1),transform 0.85s cubic-bezier(.4,0,.2,1);pointer-events:none;overflow:hidden;}
+  .slide.active{opacity:1;transform:scale(1);pointer-events:auto;}
+  .grid-bg{background:linear-gradient(rgba(0,200,255,0.033) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.033) 1px,transparent 1px),linear-gradient(135deg,#020810 0%,#060F1E 50%,#040C18 100%);background-size:60px 60px,60px 60px,100% 100%;}
+
+  /* TOP BAR */
+  .top-bar{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;background:linear-gradient(90deg,#000 0%,#060F1E 25%,#060F1E 75%,#000 100%);border-bottom:2px solid var(--gold);display:flex;align-items:center;box-shadow:0 2px 24px rgba(255,215,0,0.28);}
+  .top-bar-logo{min-width:240px;padding:0 22px;font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--gold);text-shadow:var(--glow-gold);border-right:1px solid rgba(255,215,0,0.25);letter-spacing:1.5px;white-space:nowrap;display:flex;align-items:center;gap:9px;}
+  .kl-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pd 2s ease-in-out infinite;}
+  @keyframes pd{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.3;transform:scale(0.6);}}
+  .ticker-wrap{flex:1;overflow:hidden;padding:0 18px;}
+  .ticker-track{display:flex;gap:60px;animation:ticker 55s linear infinite;white-space:nowrap;}
+  @keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+  .ticker-item{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:500;color:var(--cyan);letter-spacing:1.5px;}
+  .ticker-dot{color:var(--gold);}
+  .top-bar-date{min-width:220px;padding:0 20px;font-family:'Orbitron',monospace;font-size:10px;color:var(--silver);border-left:1px solid rgba(255,215,0,0.25);text-align:right;white-space:nowrap;line-height:1.7;}
+
+  /* BOTTOM BAR */
+  .bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:100;height:46px;background:linear-gradient(90deg,#000 0%,#060F1E 25%,#060F1E 75%,#000 100%);border-top:1px solid rgba(0,200,255,0.28);display:flex;align-items:center;justify-content:space-between;padding:0 28px;}
+  .bottom-stat{display:flex;align-items:center;gap:8px;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:1.5px;}
+  .bdot{width:7px;height:7px;border-radius:50%;animation:pd 2s ease-in-out infinite;}
+  .slide-indicators{display:flex;gap:6px;}
+  .ind-dot{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,0.14);transition:all 0.5s;}
+  .ind-dot.active{background:var(--gold);width:38px;}
+  .slide-counter{font-family:'Orbitron',monospace;font-size:11px;color:var(--silver);letter-spacing:2px;}
+
+  /* SHARED */
+  .section-label{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:4px;color:var(--cyan);opacity:0.65;}
+  .slide-inner{flex:1;display:flex;flex-direction:column;padding:66px 42px 52px;gap:16px;}
+  .slide-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(0,200,255,0.17);padding-bottom:13px;}
+  .slide-title{font-family:'Orbitron',monospace;font-size:clamp(17px,2.4vw,30px);font-weight:700;letter-spacing:3px;}
+  .hi{color:var(--cyan);text-shadow:var(--glow-cyan);}
+  .period-badge{font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:3px;color:var(--gold);border:1px solid rgba(255,215,0,0.3);padding:5px 14px;border-radius:20px;}
+
+  /* KPI CARDS */
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;}
+  .kpi-card{background:rgba(255,255,255,0.023);border:1px solid rgba(0,200,255,0.09);border-radius:12px;padding:15px 17px;position:relative;overflow:hidden;}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;}
+  .kpi-card.kc::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+  .kpi-card.kg::before{background:var(--green);box-shadow:0 0 8px var(--green);}
+  .kpi-card.kd::before{background:var(--gold);box-shadow:0 0 8px var(--gold);}
+  .kpi-card.kp::before{background:var(--purple);box-shadow:0 0 8px var(--purple);}
+  .kpi-lbl{font-size:10px;letter-spacing:2px;color:var(--silver);text-transform:uppercase;margin-bottom:7px;}
+  .kpi-val{font-family:'Orbitron',monospace;font-size:clamp(19px,2.6vw,36px);font-weight:700;line-height:1;}
+  .kpi-card.kc .kpi-val{color:var(--cyan);text-shadow:var(--glow-cyan);}
+  .kpi-card.kg .kpi-val{color:var(--green);text-shadow:var(--glow-green);}
+  .kpi-card.kd .kpi-val{color:var(--gold);text-shadow:var(--glow-gold);}
+  .kpi-card.kp .kpi-val{color:var(--purple);text-shadow:0 0 14px rgba(168,85,247,0.6);}
+  .kpi-delta{font-size:11px;margin-top:5px;letter-spacing:0.7px;}
+  .up{color:var(--green);} .dn{color:var(--red);}
+
+  /* CHARTS */
+  .bottom-grid{flex:1;display:grid;grid-template-columns:2fr 1fr;gap:16px;min-height:0;}
+  .chart-panel{background:rgba(255,255,255,0.016);border:1px solid rgba(0,200,255,0.09);border-radius:12px;padding:17px 20px;display:flex;flex-direction:column;gap:11px;overflow:hidden;}
+  .panel-title{font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;}
+  .bar-chart{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center;}
+  .bar-row{display:flex;align-items:center;gap:9px;}
+  .bar-name{width:100px;font-size:11px;color:var(--silver);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .bar-track{flex:1;height:19px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:4px;width:0%;transition:width 1.6s cubic-bezier(0.22,1,0.36,1);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;}
+  .bar-fill span{font-size:10px;font-weight:700;color:#fff;}
+  .rank-list{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center;}
+  .rank-item{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:8px;background:rgba(255,255,255,0.022);border:1px solid transparent;}
+  .rank-item.gold-rank{border-color:rgba(255,215,0,0.4);background:rgba(255,215,0,0.05);}
+  .rank-num{font-family:'Orbitron',monospace;font-size:14px;font-weight:800;width:25px;text-align:center;color:var(--silver);}
+  .rank-item.gold-rank .rank-num{color:var(--gold);text-shadow:var(--glow-gold);}
+  .rank-info{flex:1;}
+  .rank-name{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:0.8px;}
+  .rank-dept{font-size:10px;color:var(--silver);letter-spacing:0.7px;}
+  .rank-score{font-family:'Orbitron',monospace;font-size:13px;color:var(--green);font-weight:700;}
+
+  /* STARS */
+  .star-field{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+  .star{position:absolute;border-radius:50%;background:white;animation:twinkle var(--dur) ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:var(--op1);}50%{opacity:var(--op2);}}
+
+  /* SLIDE 1 WELCOME */
+  #slide-welcome{background:radial-gradient(ellipse at 50% -5%,#190840 0%,#040D1A 55%,#020610 100%);justify-content:center;align-items:center;}
+  .welcome-burst{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(130,40,255,0.15) 0%,transparent 65%);animation:bp 4s ease-in-out infinite;}
+  @keyframes bp{0%,100%{opacity:0.5;transform:scale(1);}50%{opacity:1;transform:scale(1.07);}}
+  .welcome-rings{position:absolute;width:660px;height:660px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;}
+  .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,215,0,0.11);animation:re 6s ease-out infinite;}
+  .ring:nth-child(2){animation-delay:2s;}.ring:nth-child(3){animation-delay:4s;}
+  @keyframes re{0%{transform:scale(0.2);opacity:0.9;}100%{transform:scale(1.5);opacity:0;}}
+  .welcome-content{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:13px;padding:60px 34px 16px;}
+  @keyframes fiu{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+  .a0{animation:fiu 0.9s 0.00s both;}.a1{animation:fiu 0.9s 0.14s both;}.a2{animation:fiu 0.9s 0.26s both;}
+  .a3{animation:fiu 0.9s 0.38s both;}.a4{animation:fiu 0.9s 0.50s both;}.a5{animation:fiu 0.9s 0.62s both;}
+  .a6{animation:fiu 0.9s 0.74s both;}.a7{animation:fiu 0.9s 0.86s both;}.a8{animation:fiu 0.9s 0.98s both;}
+  .welcome-label{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:7px;color:var(--gold);text-shadow:var(--glow-gold);}
+  .flag-row{display:flex;align-items:center;gap:13px;}
+  .flag-icon{font-size:33px;filter:drop-shadow(0 0 9px rgba(255,255,255,0.32));}
+  .origin-txt{font-family:'Rajdhani',sans-serif;font-size:14px;letter-spacing:4px;color:var(--silver);}
+  .svp-name{font-family:'Orbitron',monospace;font-size:clamp(24px,4vw,58px);font-weight:900;line-height:1.08;background:linear-gradient(135deg,#FFE970 0%,#FFD700 40%,#FFA500 75%,#FF7A00 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 26px rgba(255,215,0,0.55));letter-spacing:3px;}
+  .svp-title{font-family:'Rajdhani',sans-serif;font-size:17px;letter-spacing:5px;color:var(--cyan);text-shadow:var(--glow-cyan);}
+  .wdiv{width:270px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+  .welcome-headline{font-family:'Exo 2',sans-serif;font-size:clamp(15px,2.3vw,32px);font-weight:800;letter-spacing:2px;line-height:1.3;}
+  .welcome-headline span{color:var(--gold);}
+  .pp-badge{display:flex;align-items:center;gap:11px;padding:8px 22px;border-radius:40px;border:1px solid rgba(255,215,0,0.36);background:rgba(255,215,0,0.055);}
+  .pp-badge span{font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:2.5px;color:var(--gold);}
+  .kl-tagline{font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:1.5px;color:rgba(255,215,0,0.55);max-width:660px;text-align:center;line-height:1.75;}
+  .team-row{display:flex;flex-wrap:wrap;justify-content:center;gap:11px;max-width:860px;margin-top:2px;}
+  .tc{background:rgba(255,255,255,0.032);border:1px solid rgba(0,200,255,0.17);border-radius:10px;padding:9px 16px;text-align:center;}
+  .tc .tn{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--white);letter-spacing:0.8px;}
+  .tc .tr{font-size:10px;color:var(--silver);letter-spacing:0.8px;margin-top:2px;line-height:1.5;}
+  .tc.dev{border-color:rgba(168,85,247,0.42);background:rgba(168,85,247,0.07);}
+  .tc.dev .tn{color:var(--purple);}
+  .confetti{font-size:24px;letter-spacing:8px;}
+
+  /* BEST EMP */
+  .best-outer{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;padding:66px 34px 56px;}
+  .best-lbl{font-family:'Orbitron',monospace;font-size:10px;letter-spacing:7px;text-transform:uppercase;}
+  .trophy{font-size:64px;animation:tb 2.2s ease-in-out infinite;line-height:1;}
+  @keyframes tb{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-13px) rotate(4deg);}}
+  .emp-name{font-family:'Orbitron',monospace;font-size:clamp(24px,4.5vw,58px);font-weight:900;letter-spacing:4px;}
+  .emp-dept{font-family:'Rajdhani',sans-serif;font-size:16px;letter-spacing:4px;}
+  .emp-stats{display:flex;gap:18px;margin-top:5px;}
+  .es{border-radius:12px;padding:11px 22px;text-align:center;}
+  .esv{font-family:'Orbitron',monospace;font-size:24px;font-weight:800;}
+  .esl{font-size:10px;letter-spacing:2px;color:var(--silver);margin-top:4px;}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+  .tag{padding:5px 15px;border-radius:20px;font-size:10px;letter-spacing:1.8px;border:1px solid;}
+  .t1{border-color:var(--cyan);color:var(--cyan);background:rgba(0,200,255,0.07);}
+  .t2{border-color:var(--green);color:var(--green);background:rgba(0,227,150,0.07);}
+  .t3{border-color:var(--gold);color:var(--gold);background:rgba(255,215,0,0.07);}
+  .t4{border-color:var(--purple);color:var(--purple);background:rgba(168,85,247,0.07);}
+  .emp-quote{font-size:13px;color:var(--silver);max-width:600px;line-height:1.8;}
+  .stars-row{font-size:22px;letter-spacing:9px;}
+
+  /* MONTHLY */
+  .monthly-grid3{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:15px;min-height:0;}
+  .mchart{background:rgba(255,255,255,0.016);border:1px solid rgba(0,200,255,0.09);border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:11px;overflow:hidden;}
+  .trend-bars{display:flex;align-items:flex-end;gap:5px;height:90px;}
+  .tc2{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+  .tb2{width:100%;border-radius:4px 4px 0 0;transition:height 1.7s cubic-bezier(0.22,1,0.36,1);min-height:4px;}
+  .tm{font-size:9px;color:var(--silver);letter-spacing:0.3px;}
+  .donut-row{display:flex;gap:14px;align-items:center;justify-content:center;flex:1;}
+  .donut-wrap{position:relative;width:120px;height:120px;flex-shrink:0;}
+  .donut-svg{width:100%;height:100%;transform:rotate(-90deg);}
+  .donut-circle{fill:none;stroke-width:11;stroke-linecap:round;}
+  .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .dval{font-family:'Orbitron',monospace;font-size:19px;font-weight:800;}
+  .dlbl{font-size:9px;letter-spacing:1.5px;color:var(--silver);margin-top:1px;}
+
+  /* GROWTH */
+  .growth5{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;}
+  .gc{background:rgba(255,255,255,0.022);border:1px solid rgba(0,200,255,0.09);border-radius:12px;padding:13px 11px;text-align:center;}
+  .gi{font-size:24px;margin-bottom:6px;}
+  .gv{font-family:'Orbitron',monospace;font-size:clamp(13px,2vw,22px);font-weight:800;color:var(--cyan);text-shadow:var(--glow-cyan);}
+  .gl{font-size:9px;letter-spacing:1.5px;color:var(--silver);margin-top:3px;}
+  .gd{font-size:9px;margin-top:5px;color:var(--green);letter-spacing:0.7px;}
+  .news-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;flex:1;}
+  .nc{background:rgba(255,255,255,0.016);border:1px solid rgba(0,200,255,0.07);border-radius:12px;padding:15px 17px;display:flex;flex-direction:column;gap:7px;}
+  .ntag{font-size:9px;letter-spacing:2.5px;padding:3px 9px;border-radius:10px;display:inline-block;width:fit-content;text-transform:uppercase;}
+  .nt1{background:rgba(0,200,255,0.1);color:var(--cyan);}.nt2{background:rgba(0,227,150,0.1);color:var(--green);}
+  .nt3{background:rgba(255,215,0,0.1);color:var(--gold);}.nt4{background:rgba(168,85,247,0.1);color:var(--purple);}
+  .nh{font-family:'Rajdhani',sans-serif;font-size:clamp(12px,1.4vw,16px);font-weight:700;letter-spacing:0.3px;line-height:1.4;}
+  .nb{font-size:11px;color:var(--silver);line-height:1.6;}
+  .nm{font-size:9px;color:rgba(255,255,255,0.27);letter-spacing:1px;margin-top:auto;}
+
+  /* HAPPENING */
+  .hlist{display:flex;flex-direction:column;gap:12px;flex:1;justify-content:center;}
+  .hi2{display:flex;gap:17px;align-items:flex-start;background:rgba(255,255,255,0.016);border:1px solid rgba(0,200,255,0.07);border-radius:12px;padding:14px 18px;position:relative;overflow:hidden;}
+  .hi2.live{border-color:rgba(255,69,96,0.4);background:rgba(255,69,96,0.04);}
+  .hi2.live::before{content:'LIVE';position:absolute;top:9px;right:13px;font-family:'Orbitron',monospace;font-size:9px;letter-spacing:2px;color:var(--red);padding:2px 7px;border-radius:4px;border:1px solid var(--red);animation:lb 1.5s ease-in-out infinite;}
+  @keyframes lb{0%,100%{opacity:1;}50%{opacity:0.2;}}
+  .ht{font-family:'Orbitron',monospace;font-size:13px;color:var(--gold);min-width:62px;margin-top:2px;letter-spacing:1px;}
+  .hh{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:0.8px;}
+  .hd{font-size:11px;color:var(--silver);margin-top:3px;line-height:1.5;}
+  .hb{padding:3px 10px;border-radius:10px;font-size:9px;letter-spacing:1.5px;margin-top:7px;display:inline-block;border:1px solid rgba(168,85,247,0.4);color:var(--purple);background:rgba(168,85,247,0.06);}
+
+  /* POWER PLATFORM */
+  #slide-pp{background:radial-gradient(ellipse at 30% 50%,rgba(168,85,247,0.13) 0%,#040D1A 60%);}
+  .pp-logo-row{display:flex;gap:13px;flex-wrap:wrap;}
+  .ppb{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,0.022);border:1px solid rgba(168,85,247,0.26);border-radius:12px;padding:12px 18px;flex:1;}
+  .ppicon{font-size:28px;}
+  .ppname{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:2px;color:var(--purple);}
+  .ppdesc{font-size:10px;color:var(--silver);letter-spacing:0.7px;}
+  .pp-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;}
+  .ppm{background:rgba(168,85,247,0.05);border:1px solid rgba(168,85,247,0.17);border-radius:12px;padding:15px;text-align:center;}
+  .pmv{font-family:'Orbitron',monospace;font-size:26px;font-weight:800;color:var(--purple);text-shadow:0 0 17px rgba(168,85,247,0.52);}
+  .pml{font-size:10px;letter-spacing:2px;color:var(--silver);margin-top:5px;}
+  .dev-spot{background:linear-gradient(135deg,rgba(168,85,247,0.08),rgba(0,200,255,0.05));border:1px solid rgba(168,85,247,0.3);border-radius:13px;padding:17px 22px;display:flex;align-items:center;gap:18px;}
+  .dav{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+  .dname{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:var(--purple);letter-spacing:2px;}
+  .drole{font-size:10px;color:var(--silver);letter-spacing:1.5px;margin-top:3px;}
+  .dnote{font-size:12px;color:var(--white);margin-top:6px;line-height:1.5;}
+  .dtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .dtag{padding:3px 9px;border-radius:10px;font-size:10px;letter-spacing:1.5px;background:rgba(168,85,247,0.09);border:1px solid rgba(168,85,247,0.27);color:var(--purple);}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<div class="top-bar">
+  <div class="top-bar-logo"><span class="kl-dot"></span>KERN-LIEBERS (INDIA)</div>
+  <div class="ticker-wrap"><div class="ticker-track" id="ticker"></div></div>
+  <div class="top-bar-date" id="live-time"></div>
+</div>
+<div class="bottom-bar">
+  <div style="display:flex;gap:22px;">
+    <div class="bottom-stat"><span class="bdot" style="background:var(--green);"></span>OPERATIONS LIVE</div>
+    <div class="bottom-stat"><span class="bdot" style="background:var(--gold);"></span>SVP VISIT TODAY</div>
+    <div class="bottom-stat"><span class="bdot" style="background:var(--purple);"></span>POWER PLATFORM ACTIVE</div>
+  </div>
+  <div class="slide-indicators" id="slide-indicators"></div>
+  <div class="slide-counter" id="slide-counter">1 / 8</div>
+</div>
+
+<div id="slides-wrapper">
+
+  <!-- S1: WELCOME -->
+  <div class="slide active" id="slide-welcome">
+    <div class="welcome-burst"></div>
+    <div class="welcome-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+    <div class="star-field" id="stars-1"></div>
+    <div class="welcome-content">
+      <div class="welcome-label a0">✦ KERN-LIEBERS (INDIA) PVT. LTD. — CC TUMKUR PROUDLY PRESENTS ✦</div>
+      <div class="flag-row a1"><span class="flag-icon">🇩🇪</span><span class="origin-txt">VISITING FROM SCHRAMBERG, GERMANY HQ</span><span class="flag-icon">✈️</span></div>
+      <div class="svp-name a2">SEMBACUTTIARATCHY<br/>SHIANTHA</div>
+      <div class="svp-title a3">SENIOR VICE PRESIDENT — KERN-LIEBERS GERMANY</div>
+      <div class="wdiv a4"></div>
+      <div class="welcome-headline a4">A VERY WARM &amp; GRAND <span>WELCOME</span><br/>TO OUR ESTEEMED LEADER &amp; GLOBAL VISIONARY</div>
+      <div class="pp-badge a5"><span>⚡</span><span>POWER APPS · POWER BI · SMART SPRINGS &amp; SMART PARTS CHAMPION</span><span>⚡</span></div>
+      <div class="kl-tagline a5">Global No. 1 in Smart Springs &amp; Smart Parts · Founded 1888 · 135+ Years of Precision Excellence · 40+ Locations Worldwide<br/><em>"Invisible Heroes — Extraordinary Impact"</em></div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gold);" class="a6">WITH SINCERE WELCOMES FROM</div>
+      <div class="team-row a6">
+        <div class="tc"><div class="tn">KB, RAGHAVENDRAN</div><div class="tr">Vice President — CC Tumkur<br/>Admin MGT &amp; General</div></div>
+        <div class="tc"><div class="tn">R, BHARATH</div><div class="tr">Manager<br/>Operational Excellence</div></div>
+        <div class="tc"><div class="tn">KS, RAVISHARMA</div><div class="tr">Asst General Manager<br/>Business Excellence · KL-IN</div></div>
+        <div class="tc dev"><div class="tn">PRAKASH R</div><div class="tr">Power Platform Developer<br/>Project Lead · CC Tumkur</div></div>
+      </div>
+      <div class="confetti a7">🎉 🎊 🥂 🌟 🎖️ 🏆 🌟 🥂 🎊 🎉</div>
+    </div>
+  </div>
+
+  <!-- S2: WEEKLY -->
+  <div class="slide grid-bg">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div><div class="section-label">PERFORMANCE DASHBOARD</div><div class="slide-title"><span class="hi">WEEKLY</span> <span>OVERVIEW</span></div></div>
+        <div class="period-badge" id="week-period">WEEK 15 — APRIL 2025</div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card kc"><div class="kpi-lbl">Tasks Completed</div><div class="kpi-val">347</div><div class="kpi-delta up">▲ 12.4% vs last week</div></div>
+        <div class="kpi-card kg"><div class="kpi-lbl">Efficiency Rate</div><div class="kpi-val">94.2%</div><div class="kpi-delta up">▲ 3.1% improvement</div></div>
+        <div class="kpi-card kd"><div class="kpi-lbl">Quality Compliance</div><div class="kpi-val">98.7%</div><div class="kpi-delta up">▲ 1.2% above target</div></div>
+        <div class="kpi-card kp"><div class="kpi-lbl">Escalations</div><div class="kpi-val">03</div><div class="kpi-delta dn">▼ 5 less than target</div></div>
+      </div>
+      <div class="bottom-grid">
+        <div class="chart-panel"><div class="panel-title">Department Performance — This Week</div><div class="bar-chart" id="weekly-bars"></div></div>
+        <div class="chart-panel"><div class="panel-title">⭐ Top 5 Performers</div><div class="rank-list" id="weekly-ranks"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3: BEST WEEK -->
+  <div class="slide" style="background:radial-gradient(ellipse at 50% 0%,rgba(255,150,0,0.13) 0%,#040D1A 55%);justify-content:center;align-items:center;">
+    <div class="star-field" id="stars-2"></div>
+    <div class="best-outer">
+      <div class="best-lbl" style="color:var(--gold);">✦ RECOGNITION OF THE WEEK ✦</div>
+      <div class="trophy">🏆</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:5px;color:var(--silver);">EMPLOYEE OF THE WEEK</div>
+      <div class="emp-name" style="background:linear-gradient(135deg,#FFE566,#FFD700,#FFA500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 26px rgba(255,200,0,0.5));">V. PONNUCHAMY</div>
+      <div class="emp-dept" style="color:var(--cyan);">PRODUCTION — KERN-LIEBERS (INDIA) · CC TUMKUR</div>
+      <div class="emp-stats">
+        <div class="es" style="border:1px solid rgba(255,215,0,0.3);background:rgba(255,215,0,0.06);"><div class="esv" style="color:var(--gold);text-shadow:var(--glow-gold);">62</div><div class="esl">TASKS CLOSED</div></div>
+        <div class="es" style="border:1px solid rgba(255,215,0,0.3);background:rgba(255,215,0,0.06);"><div class="esv" style="color:var(--gold);">99%</div><div class="esl">QUALITY RATE</div></div>
+        <div class="es" style="border:1px solid rgba(255,215,0,0.3);background:rgba(255,215,0,0.06);"><div class="esv" style="color:var(--gold);">4.9</div><div class="esl">SCORE</div></div>
+        <div class="es" style="border:1px solid rgba(255,215,0,0.3);background:rgba(255,215,0,0.06);"><div class="esv" style="color:var(--green);">0</div><div class="esl">ESCALATIONS</div></div>
+      </div>
+      <div class="tags"><span class="tag t1">ZERO ESCALATIONS</span><span class="tag t2">ABOVE 100% TARGET</span><span class="tag t3">TOP QUALITY SCORE</span><span class="tag t4">PROCESS CHAMPION</span></div>
+      <div class="emp-quote">"Consistently raising the bar with exceptional ownership, speed and precision —<br/>a true reflection of KERN-LIEBERS' culture of Smart Quality and Excellence."</div>
+      <div class="stars-row">⭐⭐⭐⭐⭐</div>
+    </div>
+  </div>
+
+  <!-- S4: MONTHLY -->
+  <div class="slide grid-bg">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div><div class="section-label">PERFORMANCE DASHBOARD</div><div class="slide-title"><span class="hi">MONTHLY</span> <span>METRICS</span></div></div>
+        <div class="period-badge" id="month-period">APRIL 2025</div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-card kc"><div class="kpi-lbl">Total Deliverables</div><div class="kpi-val">1,284</div><div class="kpi-delta up">▲ 18.6% YoY</div></div>
+        <div class="kpi-card kg"><div class="kpi-lbl">Team Productivity</div><div class="kpi-val">91.8%</div><div class="kpi-delta up">▲ 5.4% vs Q1</div></div>
+        <div class="kpi-card kd"><div class="kpi-lbl">Quality Compliance</div><div class="kpi-val">98.4%</div><div class="kpi-delta up">▲ Best quarter ever</div></div>
+        <div class="kpi-card kp"><div class="kpi-lbl">Automation Saves (hrs)</div><div class="kpi-val">240+</div><div class="kpi-delta" style="color:var(--purple);">▲ Via Power Platform</div></div>
+      </div>
+      <div class="monthly-grid3">
+        <div class="mchart"><div class="panel-title">Monthly Output Trend</div><div class="trend-bars" id="monthly-bars"></div></div>
+        <div class="mchart"><div class="panel-title">Goal Completion</div><div class="donut-row" id="donuts-wrap"></div></div>
+        <div class="mchart"><div class="panel-title">Department Leaderboard</div><div class="rank-list" id="monthly-ranks"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5: BEST MONTH -->
+  <div class="slide" style="background:radial-gradient(ellipse at 50% 0%,rgba(0,200,255,0.11) 0%,#040D1A 60%);justify-content:center;align-items:center;">
+    <div class="star-field" id="stars-3"></div>
+    <div class="best-outer">
+      <div class="best-lbl" style="color:var(--cyan);">✦ RECOGNITION OF THE MONTH ✦</div>
+      <div class="trophy">👑</div>
+      <div style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:5px;color:var(--silver);">EMPLOYEE OF THE MONTH</div>
+      <div class="emp-name" style="background:linear-gradient(135deg,#00FFEA,#00C8FF,#0080FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 26px rgba(0,200,255,0.5));">A. AROKIYARAJ</div>
+      <div class="emp-dept" style="color:var(--gold);">QUALITY ASSURANCE — KERN-LIEBERS (INDIA) · CC TUMKUR</div>
+      <div class="emp-stats">
+        <div class="es" style="border:1px solid rgba(0,200,255,0.3);background:rgba(0,200,255,0.06);"><div class="esv" style="color:var(--cyan);text-shadow:var(--glow-cyan);">218</div><div class="esl">TASKS THIS MONTH</div></div>
+        <div class="es" style="border:1px solid rgba(0,200,255,0.3);background:rgba(0,200,255,0.06);"><div class="esv" style="color:var(--cyan);">100%</div><div class="esl">QUALITY SLA</div></div>
+        <div class="es" style="border:1px solid rgba(0,200,255,0.3);background:rgba(0,200,255,0.06);"><div class="esv" style="color:var(--cyan);">5.0</div><div class="esl">SCORE</div></div>
+        <div class="es" style="border:1px solid rgba(0,200,255,0.3);background:rgba(0,200,255,0.06);"><div class="esv" style="color:var(--green);">12</div><div class="esl">IMPROVEMENT IDEAS</div></div>
+      </div>
+      <div class="tags"><span class="tag t1">PERFECT SLA</span><span class="tag t2">HIGHEST OUTPUT</span><span class="tag t4">INNOVATION STAR</span><span class="tag t3">MENTOR OF THE MONTH</span></div>
+      <div class="emp-quote">"Delivered flawless results for an entire month while driving 12 process improvement ideas —<br/>defining what excellence at KERN-LIEBERS Tumkur truly means."</div>
+      <div class="stars-row">🌟🌟🌟🌟🌟</div>
+    </div>
+  </div>
+
+  <!-- S6: GROWTH -->
+  <div class="slide grid-bg">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div><div class="section-label">KERN-LIEBERS GROUP — STRATEGIC SNAPSHOT</div><div class="slide-title"><span class="hi">COMPANY</span> <span>GROWTH &amp; MILESTONES</span></div></div>
+        <div class="period-badge">FY 2024-25</div>
+      </div>
+      <div class="growth5">
+        <div class="gc"><div class="gi">🏭</div><div class="gv">40+</div><div class="gl">GLOBAL LOCATIONS</div><div class="gd">Founded 1888 · 135+ Yrs</div></div>
+        <div class="gc"><div class="gi">🌍</div><div class="gv">20+</div><div class="gl">COUNTRIES SERVED</div><div class="gd">▲ India: Tumkur + Pune</div></div>
+        <div class="gc"><div class="gi">⚙️</div><div class="gv">No. 1</div><div class="gl">GLOBAL SPRINGS LEADER</div><div class="gd">Smart Springs &amp; Smart Parts</div></div>
+        <div class="gc"><div class="gi">⚡</div><div class="gv">480+</div><div class="gl">AUTOMATIONS LIVE</div><div class="gd">▲ 65% YoY rise</div></div>
+        <div class="gc"><div class="gi">📈</div><div class="gv">98.4%</div><div class="gl">QUALITY COMPLIANCE</div><div class="gd">▲ All-time high FY25</div></div>
+      </div>
+      <div class="news-grid">
+        <div class="nc"><span class="ntag nt4">INDIA EXPANSION</span><div class="nh">New Pune Plant Inaugurated — INR 3.5 Billion Investment</div><div class="nb">KERN-LIEBERS has inaugurated a new precision manufacturing facility in Pune, Maharashtra producing Smart Parts for automotive OEMs, generating 130 jobs and strengthening KERN-LIEBERS India alongside the Tumkur facility at Antharasanahalli Industrial Area.</div><div class="nm">2025 · INDIA EXPANSION</div></div>
+        <div class="nc"><span class="ntag nt1">DIGITAL TRANSFORMATION</span><div class="nh">Power Platform Ecosystem Deployed Across CC Tumkur</div><div class="nb">KERN-LIEBERS Tumkur's Power Apps and Power Automate solutions rolled out across business units — saving 240+ hours monthly and powering Machine Maintenance tracking, Downtime Analytics and Dataverse data pipelines.</div><div class="nm">APRIL 2025 · INTERNAL INITIATIVE</div></div>
+        <div class="nc"><span class="ntag nt2">PRODUCT LEADERSHIP</span><div class="nh">Smart Springs &amp; Smart Parts — Setting the World Standard</div><div class="nb">As the global No. 1, KERN-LIEBERS engineers strip springs, wire springs, fine-blanked and stamped parts, seat belt components, automotive springs and textile machine components from Tumkur for global supply chains.</div><div class="nm">FY2025 · PRODUCT LEADERSHIP</div></div>
+        <div class="nc"><span class="ntag nt3">GLOBAL CONNECT</span><div class="nh">Germany SVP Visit Deepens India–Europe Innovation Partnership</div><div class="nb">SVP Sembacuttiaratchy Shiantha's visit from Schramberg, Germany HQ marks a key milestone in aligning CC Tumkur's Power Platform capabilities with global strategic roadmaps — opening new avenues for joint digital innovation across KERN-LIEBERS worldwide.</div><div class="nm">15 APRIL 2025 · SPECIAL EVENT</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S7: HAPPENING NOW -->
+  <div class="slide grid-bg">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div><div class="section-label">REAL-TIME UPDATES</div><div class="slide-title"><span class="hi">HAPPENING</span> <span>NOW</span></div></div>
+        <div class="period-badge">15 APRIL 2025</div>
+      </div>
+      <div class="hlist">
+        <div class="hi2 live">
+          <div class="ht">09:30</div>
+          <div>
+            <div class="hh">🛬 SVP ARRIVAL — SEMBACUTTIARATCHY SHIANTHA · SCHRAMBERG, GERMANY HQ</div>
+            <div class="hd">Our esteemed Senior Vice President from KERN-LIEBERS Germany has arrived at CC Tumkur, Antharasanahalli Industrial Area, Tumkur, Karnataka. Grand welcome reception underway. All floor managers to assemble at the reception hall.</div>
+            <span class="hb">HIGH PRIORITY EVENT</span>
+          </div>
+        </div>
+        <div class="hi2">
+          <div class="ht">11:00</div>
+          <div>
+            <div class="hh">⚡ POWER PLATFORM LIVE DEMO — PRAKASH R, POWER PLATFORM DEVELOPER</div>
+            <div class="hd">Complete Power Apps &amp; Power Automate ecosystem demo for CC Tumkur — Machine Maintenance tracking, Downtime Analytics dashboard and Microsoft Dataverse migration pipeline built for KERN-LIEBERS (India) operations.</div>
+            <span class="hb">INNOVATION SHOWCASE</span>
+          </div>
+        </div>
+        <div class="hi2">
+          <div class="ht">13:00</div>
+          <div>
+            <div class="hh">📊 STRATEGIC REVIEW WITH LEADERSHIP</div>
+            <div class="hd">VP KB Raghavendran, Manager R. Bharath and AGM KS Ravisharma present FY25 operational performance, Power Platform ROI and the 2025–26 digital transformation roadmap to SVP Shiantha from Germany.</div>
+            <span class="hb">LEADERSHIP ROUNDTABLE</span>
+          </div>
+        </div>
+        <div class="hi2">
+          <div class="ht">15:30</div>
+          <div>
+            <div class="hh">🤝 OPEN TEAM INTERACTION &amp; Q&amp;A SESSION</div>
+            <div class="hd">All KERN-LIEBERS Tumkur team members invited to interact with SVP Shiantha in an open forum — share ideas, get inspired and connect with the global KERN-LIEBERS vision. A rare and exciting opportunity for every colleague.</div>
+            <span class="hb">ALL EMPLOYEES WELCOME</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S8: POWER PLATFORM -->
+  <div class="slide grid-bg" id="slide-pp">
+    <div class="slide-inner">
+      <div class="slide-header">
+        <div><div class="section-label">DIGITAL TRANSFORMATION</div><div class="slide-title"><span class="hi" style="color:var(--purple);text-shadow:0 0 17px rgba(168,85,247,0.52);">POWER PLATFORM</span> <span>@ CC TUMKUR</span></div></div>
+        <div class="period-badge" style="border-color:rgba(168,85,247,0.4);color:var(--purple);">LIVE SOLUTIONS</div>
+      </div>
+      <div class="pp-logo-row">
+        <div class="ppb"><div class="ppicon">📱</div><div><div class="ppname">POWER APPS</div><div class="ppdesc">Custom Canvas &amp; Model-Driven Apps</div></div></div>
+        <div class="ppb"><div class="ppicon">⚡</div><div><div class="ppname">POWER AUTOMATE</div><div class="ppdesc">Cloud Flows &amp; RPA Automations</div></div></div>
+        <div class="ppb"><div class="ppicon">📊</div><div><div class="ppname">POWER BI</div><div class="ppdesc">Real-time Dashboards &amp; Analytics</div></div></div>
+        <div class="ppb"><div class="ppicon">🗄️</div><div><div class="ppname">DATAVERSE</div><div class="ppdesc">Centralised Data Platform</div></div></div>
+      </div>
+      <div class="pp-metrics">
+        <div class="ppm"><div class="pmv">14</div><div class="pml">APPS DEPLOYED</div></div>
+        <div class="ppm"><div class="pmv">38</div><div class="pml">FLOWS LIVE</div></div>
+        <div class="ppm"><div class="pmv">240<span style="font-size:15px;">hrs</span></div><div class="pml">MONTHLY SAVINGS</div></div>
+        <div class="ppm"><div class="pmv">99%</div><div class="pml">UPTIME SLA</div></div>
+      </div>
+      <div class="dev-spot">
+        <div class="dav">👨‍💻</div>
+        <div>
+          <div class="dname">PRAKASH R</div>
+          <div class="drole">POWER PLATFORM DEVELOPER · KERN-LIEBERS (INDIA) CC TUMKUR · PROJECT LEAD</div>
+          <div class="dnote">Architected and delivered the complete end-to-end Power Platform ecosystem for CC Tumkur — from Machine Maintenance apps and Downtime Dashboards to Dataverse migration pipelines — empowering KERN-LIEBERS operations with real-time intelligence and zero-manual automation.</div>
+          <div class="dtags"><span class="dtag">POWER APPS</span><span class="dtag">POWER AUTOMATE</span><span class="dtag">DATAVERSE</span><span class="dtag">POWER BI</span><span class="dtag">AZURE</span><span class="dtag">SHAREPOINT</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SLIDE_DURATION=9000,SLIDE_COUNT=8;
+
+// PARTICLES
+(function(){
+  const cv=document.getElementById('particles'),cx=cv.getContext('2d');
+  let W,H,pts=[];
+  function rs(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
+  rs();window.addEventListener('resize',rs);
+  for(let i=0;i<60;i++)pts.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,vx:(Math.random()-0.5)*0.27,vy:(Math.random()-0.5)*0.27,r:Math.random()*1.3+0.4,a:Math.random()});
+  (function draw(){
+    cx.clearRect(0,0,W,H);
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(0,200,255,${p.a*0.33})`;cx.fill();});
+    requestAnimationFrame(draw);
+  })();
+})();
+
+// STARS
+function makeStars(id,n){
+  const el=document.getElementById(id);if(!el)return;
+  for(let i=0;i<n;i++){const s=document.createElement('div');s.className='star';const sz=Math.random()*2.7+0.7;s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${2+Math.random()*4}s;--op1:${0.3+Math.random()*0.6};--op2:${0.04+Math.random()*0.14};`;el.appendChild(s);}
+}
+makeStars('stars-1',75);makeStars('stars-2',105);makeStars('stars-3',105);
+
+// TICKER
+const tItems=[
+  'KERN-LIEBERS: GLOBAL NO. 1 IN SMART SPRINGS & SMART PARTS',
+  'FOUNDED 1888 · SCHRAMBERG, GERMANY · 135+ YEARS OF PRECISION',
+  '40+ GLOBAL LOCATIONS · 20+ COUNTRIES SERVED WORLDWIDE',
+  'WEEKLY EFFICIENCY: 94.2%  ·  QUALITY COMPLIANCE: 98.7%',
+  'TOP PERFORMER THIS WEEK: V. PONNUCHAMY 🏆',
+  'EMPLOYEE OF THE MONTH: A. AROKIYARAJ 👑',
+  'KERN-LIEBERS INDIA · ANTHARASANAHALLI INDUSTRIAL AREA · TUMKUR, KARNATAKA',
+  '🇩🇪 GRAND WELCOME — SVP SEMBACUTTIARATCHY SHIANTHA FROM GERMANY',
+  'POWER APPS · POWER AUTOMATE · DATAVERSE LIVE @ CC TUMKUR',
+  'SMART SPRINGS · STAMPED PARTS · ASSEMBLIES — PRECISION IN EVERY PART',
+  'POWER PLATFORM SAVES 240+ HRS/MONTH — CC TUMKUR DIGITAL EXCELLENCE',
+];
+const tk=document.getElementById('ticker');
+const d2=[...tItems,...tItems];
+tk.innerHTML=d2.map(t=>`<span class="ticker-item">${t}<span class="ticker-dot"> ◆ </span></span>`).join('');
+
+// LIVE TIME
+function updateTime(){
+  const now=new Date();
+  const d=now.toLocaleDateString('en-IN',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+  const t=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  document.getElementById('live-time').innerHTML=d+'<br/>'+t;
+}
+setInterval(updateTime,1000);updateTime();
+
+// PERIOD
+(function(){
+  const now=new Date(),wk=Math.ceil((now.getDate()+new Date(now.getFullYear(),now.getMonth(),1).getDay())/7);
+  const mo=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  const m=mo[now.getMonth()],y=now.getFullYear();
+  const e1=document.getElementById('week-period'),e2=document.getElementById('month-period');
+  if(e1)e1.textContent=`WEEK ${wk} — ${m} ${y}`;
+  if(e2)e2.textContent=`${m} ${y}`;
+})();
+
+// INDICATORS
+const indW=document.getElementById('slide-indicators');
+for(let i=0;i<SLIDE_COUNT;i++){const d=document.createElement('div');d.className='ind-dot'+(i===0?' active':'');indW.appendChild(d);}
+
+// WEEKLY BARS
+const wbData=[
+  {name:'Production',val:94,c:'#00C8FF'},
+  {name:'Quality Assurance',val:92,c:'#00E396'},
+  {name:'Maintenance',val:88,c:'#A855F7'},
+  {name:'Logistics',val:86,c:'#FFD700'},
+  {name:'Engineering',val:83,c:'#FF8C00'},
+  {name:'HR & Admin',val:79,c:'#00C8FF'},
+];
+document.getElementById('weekly-bars').innerHTML=wbData.map(d=>`<div class="bar-row"><div class="bar-name">${d.name}</div><div class="bar-track"><div class="bar-fill" style="background:linear-gradient(90deg,${d.c}55,${d.c})" data-val="${d.val}"><span>${d.val}%</span></div></div></div>`).join('');
+
+// TOP 5 PERFORMERS
+const top5=[
+  {num:'01',name:'V. Ponnuchamy',dept:'Production',score:'9.8'},
+  {num:'02',name:'A. Arokiyaraj',dept:'Quality Assurance',score:'9.6'},
+  {num:'03',name:'Yaseen Sayeed',dept:'Engineering',score:'9.4'},
+  {num:'04',name:'Keerthi A',dept:'Maintenance',score:'9.2'},
+  {num:'05',name:'Rajeev M',dept:'Logistics',score:'9.0'},
+];
+document.getElementById('weekly-ranks').innerHTML=top5.map((r,i)=>`<div class="rank-item ${i===0?'gold-rank':''}"><div class="rank-num">${r.num}</div><div class="rank-info"><div class="rank-name">${r.name}</div><div class="rank-dept">${r.dept}</div></div><div class="rank-score">${r.score}</div></div>`).join('');
+
+// MONTHLY BARS
+const mbData=[{m:'NOV',v:74},{m:'DEC',v:80},{m:'JAN',v:85},{m:'FEB',v:83},{m:'MAR',v:90},{m:'APR',v:95}];
+document.getElementById('monthly-bars').innerHTML=mbData.map(d=>`<div class="tc2"><div class="tb2" style="height:0px;background:linear-gradient(180deg,#00C8FF,#003A7A)" data-h="${d.v}" data-max="95"></div><div class="tm">${d.m}</div></div>`).join('');
+
+// DONUTS
+const dnData=[{val:98,label:'QUALITY',color:'#00C8FF'},{val:92,label:'PROD',color:'#00E396'},{val:88,label:'INNOV',color:'#A855F7'}];
+document.getElementById('donuts-wrap').innerHTML=dnData.map(d=>`<div class="donut-wrap"><svg class="donut-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="11"/><circle class="donut-circle" cx="50" cy="50" r="40" stroke="${d.color}" data-pct="${d.val}"/></svg><div class="donut-center"><span class="dval" style="color:${d.color}">${d.val}%</span><span class="dlbl">${d.label}</span></div></div>`).join('');
+
+// MONTHLY RANKS
+const mrData=[
+  {num:'01',name:'A. Arokiyaraj',dept:'Quality Assurance',score:'9.9'},
+  {num:'02',name:'V. Ponnuchamy',dept:'Production',score:'9.7'},
+  {num:'03',name:'Keerthi A',dept:'Maintenance',score:'9.5'},
+  {num:'04',name:'Yaseen Sayeed',dept:'Engineering',score:'9.3'},
+  {num:'05',name:'Rajeev M',dept:'Logistics',score:'9.1'},
+];
+document.getElementById('monthly-ranks').innerHTML=mrData.map((r,i)=>`<div class="rank-item ${i===0?'gold-rank':''}"><div class="rank-num">${r.num}</div><div class="rank-info"><div class="rank-name">${r.name}</div><div class="rank-dept">${r.dept}</div></div><div class="rank-score">${r.score}</div></div>`).join('');
+
+// DONUT CIRCUMFERENCE
+document.querySelectorAll('.donut-circle').forEach(el=>{
+  const r=parseFloat(el.getAttribute('r'));
+  const c=2*Math.PI*r;
+  el.style.strokeDasharray=c;
+  el.style.strokeDashoffset=c;
+});
+
+// ANIMATE
+function animateSlide(idx){
+  if(idx===1){setTimeout(()=>{document.querySelectorAll('#weekly-bars .bar-fill').forEach(el=>{el.style.width=el.dataset.val+'%';});},320);}
+  if(idx===3){setTimeout(()=>{
+    document.querySelectorAll('#monthly-bars .tb2').forEach(el=>{const p=parseInt(el.dataset.h)/parseInt(el.dataset.max);el.style.height=Math.round(p*85)+'px';});
+    document.querySelectorAll('.donut-circle').forEach(el=>{const r=parseFloat(el.getAttribute('r'));const c=2*Math.PI*r;const p=parseInt(el.dataset.pct)/100;el.style.strokeDashoffset=c*(1-p);});
+  },320);}
+}
+
+// SLIDES
+const slides=document.querySelectorAll('.slide');
+const dots=document.querySelectorAll('.ind-dot');
+const counter=document.getElementById('slide-counter');
+let current=0,timer;
+function goTo(n){
+  slides[current].classList.remove('active');dots[current].classList.remove('active');
+  current=(n+SLIDE_COUNT)%SLIDE_COUNT;
+  slides[current].classList.add('active');dots[current].classList.add('active');
+  counter.textContent=(current+1)+' / '+SLIDE_COUNT;
+  animateSlide(current);
+}
+function next(){goTo(current+1);}
+function startTimer(){clearInterval(timer);timer=setInterval(next,SLIDE_DURATION);}
+animateSlide(0);startTimer();
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){clearInterval(timer);next();startTimer();}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){clearInterval(timer);goTo(current-1);startTimer();}
+});
+</script>
+</body>
+</html>
